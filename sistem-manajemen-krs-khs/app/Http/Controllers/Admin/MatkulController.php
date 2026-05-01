@@ -22,10 +22,9 @@ class MatkulController extends Controller
 
         // sorting by semester and then by numeric part of kode_mk
         $matkuls = $query
-            ->orderBy('semester', 'asc')
-            ->orderByRaw('CAST(REGEXP_SUBSTR(kode_mk, "[0-9]+") AS UNSIGNED)')
-            ->get();
-
+    ->orderBy('semester', 'asc')
+    ->orderBy('kode_mk', 'asc')
+    ->get();
         return view('admin.matkul.index', compact('matkuls', 'semester'));
     }
 
